@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A syllabus-friendly library management project">
+    <title>Page & Paper | Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg app-nav sticky-top">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand brand" href="#"><span class="brand-mark">P</span> Page <em>&</em> Paper</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navLinks"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#books">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tasks">Reading list</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#extras">Extras</a></li>
+                </ul>
+                <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm"
+                        id="themeBtn">☾</button><button class="btn btn-main btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#bookModal">+ Add a book</button></div>
+            </div>
+        </div>
+    </nav>
+    <main class="container-fluid px-lg-5 py-4">
+        <section class="hero mb-4" id="dashboard">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR LITTLE CORNER OF KNOWLEDGE</p>
+                <h1>Good books,<br><em>good days.</em></h1>
+                <p>Keep your collection organised and make room for your next favourite read.</p><a
+                    class="btn btn-light btn-sm mt-2" href="#books">Explore your collection →</a>
+            </div>
+            <div class="hero-art">
+                <div class="sun"></div>
+                <div class="art-book one">READ<br>MORE</div>
+                <div class="art-book two">STAY<br>CURIOUS</div>
+                <div class="art-book three">ONE<br>MORE</div>
+            </div>
+        </section>
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat"><span>Total titles</span><strong id="total">0</strong><small>In your
+                        collection</small></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat"><span>Available copies</span><strong id="available">0</strong><small>Ready to
+                        borrow</small></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat"><span>Issued copies</span><strong id="issued">0</strong><small>With readers</small>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat"><span>Open tasks</span><strong id="taskCount">0</strong><small>On your reading
+                        list</small></div>
+            </div>
+        </section>
+        <section class="mb-4" id="books">
+            <div class="heading">
+                <div>
+                    <p class="eyebrow">THE COLLECTION</p>
+                    <h2>Manage your <em>books.</em></h2>
+                </div><button class="btn btn-main btn-sm" data-bs-toggle="modal" data-bs-target="#bookModal">+ Add a
+                    book</button>
+            </div>
+            <div class="panel">
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-lg-5"><input id="search" class="form-control"
+                            placeholder="Search title, author or ISBN..."></div>
+                    <div class="col-6 col-lg-3"><select id="category" class="form-select">
+                            <option value="">All categories</option>
+                            <option>Fiction</option>
+                            <option>Science</option>
+                            <option>Technology</option>
+                            <option>History</option>
+                            <option>Fantasy</option>
+                            <option>Other</option>
+                        </select></div>
+                    <div class="col-6 col-lg-3"><select id="sort" class="form-select">
+                            <option value="title">Sort: Title A–Z</option>
+                            <option value="author">Author A–Z</option>
+                            <option value="year">Newest first</option>
+                            <option value="available">Availability</option>
+                        </select></div>
+                    <div class="col-12 col-lg-1"><button class="btn btn-outline-secondary btn-sm w-100 h-100"
+                            id="reset">Reset</button></div>
+                </div>
+                <div class="d-flex justify-content-between mb-2"><small class="muted" id="count">Showing 0
+                        books</small><small class="muted d-none d-md-block">Click a row to highlight it.</small></div>
+                <div class="table-responsive">
+                    <table class="table align-middle app-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Category</th>
+                                <th>Year</th>
+                                <th>Copies</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookRows"></tbody>
+                    </table>
+                </div>
+                <div id="empty" class="empty d-none">No books found. Try another search or add a book.</div>
+            </div>
+        </section>
+        <section class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="panel h-100">
+                    <div class="heading small-heading">
+                        <div>
+                            <p class="eyebrow">RECENT ADDITIONS</p>
+                            <h2>New on the <em>shelf.</em></h2>
+                        </div>
+                    </div>
+                    <div class="row g-2" id="recent"></div>
+                </div>
+            </div>
+            <div class="col-lg-6" id="tasks">
+                <div class="panel h-100">
+                    <div class="heading small-heading">
+                        <div>
+                            <p class="eyebrow">PERSONAL GOALS</p>
+                            <h2>Reading <em>list.</em></h2>
+                        </div>
+                    </div>
+                    <form id="taskForm" class="d-flex gap-2 mb-3"><input id="taskInput" class="form-control"
+                            placeholder="Add a reading goal..." maxlength="100" required><button
+                            class="btn btn-main btn-sm">Add</button></form>
+                    <ul id="taskList" class="list-unstyled mb-0"></ul>
+                </div>
+            </div>
+        </section>
+        <section class="row g-4 mb-4" id="extras">
+            <div class="col-lg-6">
+                <div class="panel h-100">
+                    <div class="heading small-heading">
+                        <div>
+                            <p class="eyebrow">IMAGE MANIPULATION</p>
+                            <h2>Cover <em>preview.</em></h2>
+                        </div>
+                    </div>
+                    <p class="muted small">Upload an image and apply a CSS filter.</p><input type="file"
+                        accept="image/*" id="imageFile" class="form-control mb-3">
+                    <div class="preview"><img id="preview" class="d-none" alt="Uploaded cover preview"><span
+                            id="previewText">Your image preview will appear here.</span></div>
+                    <div class="d-flex gap-2 mt-3"><button class="btn btn-outline-secondary btn-sm filter"
+                            data-value="none">Original</button><button class="btn btn-outline-secondary btn-sm filter"
+                            data-value="grayscale(100%)">Grayscale</button><button
+                            class="btn btn-outline-secondary btn-sm filter" data-value="sepia(100%)">Sepia</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="panel h-100">
+                    <div class="heading small-heading">
+                        <div>
+                            <p class="eyebrow">QUICK GUIDE</p>
+                            <h2>How it <em>works.</em></h2>
+                        </div>
+                    </div>
+                    <div class="accordion" id="help">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse"
+                                    data-bs-target="#a1">How do I add a book?</button></h3>
+                            <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#help">
+                                <div class="accordion-body">Click Add a book, fill in the details, and save it to your
+                                    collection.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed"
+                                    data-bs-toggle="collapse" data-bs-target="#a2">How do issue and return
+                                    work?</button></h3>
+                            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#help">
+                                <div class="accordion-body">Use the action button in the book row. Issuing reduces
+                                    available copies; returning increases them.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header"><button class="accordion-button collapsed"
+                                    data-bs-toggle="collapse" data-bs-target="#a3">Where is my data stored?</button>
+                            </h3>
+                            <div id="a3" class="accordion-collapse collapse" data-bs-parent="#help">
+                                <div class="accordion-body">Your books and tasks are saved in this browser using
+                                    localStorage. They are not shared across devices.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="footer"><span>Page & Paper Library</span><span>Made for curious minds.</span></footer>
+    </main>
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modalTitle">Add a <em>book.</em></h2><button class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="bookForm" novalidate>
+                    <div class="modal-body"><input type="hidden" id="bookId">
+                        <div class="mb-3"><label class="form-label" for="title">Book title *</label><input
+                                class="form-control" id="title" required>
+                            <div class="invalid-feedback">Enter a title.</div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label" for="author">Author *</label><input
+                                    class="form-control" id="author" required>
+                                <div class="invalid-feedback">Enter an author.</div>
+                            </div>
+                            <div class="col-md-6"><label class="form-label" for="bookCategory">Category</label><select
+                                    class="form-select" id="bookCategory">
+                                    <option>Fiction</option>
+                                    <option>Science</option>
+                                    <option>Technology</option>
+                                    <option>History</option>
+                                    <option>Fantasy</option>
+                                    <option>Other</option>
+                                </select></div>
+                            <div class="col-md-6"><label class="form-label" for="year">Year</label><input
+                                    class="form-control" id="year" type="number" min="0" max="2100"></div>
+                            <div class="col-md-6"><label class="form-label" for="copies">Total copies *</label><input
+                                    class="form-control" id="copies" type="number" min="1" value="1" required>
+                                <div class="invalid-feedback">Enter at least one copy.</div>
+                            </div>
+                        </div>
+                        <div class="mt-3"><label class="form-label" for="isbn">ISBN</label><input class="form-control"
+                                id="isbn"></div>
+                        <div class="mt-3"><label class="form-label" for="description">Description</label><textarea
+                                class="form-control" id="description" rows="2"></textarea></div>
+                        <div class="mt-3"><label class="form-label" for="cover">Cover image URL (optional)</label><input
+                                class="form-control" id="cover" type="url" placeholder="https://..."></div>
+                        <div id="formError" class="alert alert-danger d-none mt-3 mb-0"></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancel</button><button class="btn btn-main">Save book</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="detailsTitle">Book details</h2><button class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="detailsBody"></div>
+            </div>
+        </div>
+    </div>
+    <div id="toastArea" class="toast-area" aria-live="polite"></div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
