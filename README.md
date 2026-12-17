@@ -3,7 +3,7 @@
 A browser-based library project for BCA 3rd Semester Internet and Web Technologies (BCA37002).
 
 ## Technologies 
-- HTML5 and CSS3
+- HTML5 and CSS3 
 - Bootstrap 5
 - Vanilla JavaScript
 - jQuery
