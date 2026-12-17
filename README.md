@@ -28,7 +28,7 @@ Bootstrap and jQuery load from CDNs, so an internet connection is needed.
 Books and tasks are saved in the current browser using localStorage. 
 
 To reset saved data, run in the browser console:
-```js
+```
 localStorage.removeItem("libraryBooks");
 localStorage.removeItem("libraryTasks");
 location.reload();
